@@ -1,0 +1,17 @@
+uvicorn api:app --reload
+
+
+postman request POST 'http://127.0.0.1:8000/ask' \
+  --header 'Content-Type: application/json' \
+  --body '{
+  "question": "What is supervised learning?"
+}
+
+
+docker build -t mini-rag
+
+docker run -p 8000:8000 mini-rag
+
+
+http://localhost:8000/docs
+
